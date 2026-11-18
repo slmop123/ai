@@ -25,19 +25,21 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
   onToggleFullscreen
 }) => {
   const slideTabs = [
-    { id: 1, label: '1. حقيقة الذكاء الاصطناعي' },
+    { id: 1, label: '1. حقيقة الـ AI' },
     { id: 2, label: '2. مقارنة الأوامر' },
-    { id: 3, label: '3. ميلاد هندسة الأوامر' },
+    { id: 3, label: '3. هندسة الأوامر' },
     { id: 4, label: '4. لغز الهلوسة' },
-    { id: 5, label: '5. خطورة الفتوى والعقيدة' },
-    { id: 6, label: '6. خريطة الـ 8 أسابيع' }
+    { id: 5, label: '5. الفتوى والعقيدة' },
+    { id: 6, label: '6. خريطة 8 أسابيع' },
+    { id: 7, label: '7. المعلم الخصوصي' },
+    { id: 8, label: '8. برومبت يصنع برومبت' }
   ];
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-white/10 bg-[#060814]/80 backdrop-blur-xl">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
         {/* Zone 1: Brand & Presenter Lockup */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0">
           <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-violet-600 to-cyan-500 p-[1px] flex items-center justify-center shadow-lg shadow-violet-500/20">
             <div className="w-full h-full bg-[#080b1e] rounded-[11px] flex items-center justify-center">
               <Sparkles className="w-4 h-4 text-cyan-300" />
@@ -51,23 +53,23 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
         </div>
 
         {/* Zone 2: Slide Navigation Tabs */}
-        <nav className="hidden lg:flex items-center gap-1.5 p-1 bg-white/[0.03] border border-white/10 rounded-xl">
+        <nav className="hidden lg:flex items-center gap-1 p-1 bg-white/[0.03] border border-white/10 rounded-xl overflow-x-auto max-w-full">
           {slideTabs.map((tab) => {
             const isActive = currentSlide === tab.id;
+            const isSession2 = tab.id >= 7;
             return (
               <button
                 key={tab.id}
                 onClick={() => onSelectSlide(tab.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-all duration-200 whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
+                className={`px-2 py-1.5 text-[11px] xl:text-xs font-medium rounded-lg transition-all duration-200 whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer ${
                   isActive
                     ? 'bg-gradient-to-r from-violet-600/80 to-blue-600/80 text-white shadow-md shadow-violet-500/25 border border-violet-400/30'
+                    : isSession2
+                    ? 'text-blue-300 hover:text-white bg-blue-500/10 hover:bg-blue-500/20 border border-blue-400/20'
                     : 'text-slate-400 hover:text-white hover:bg-white/5'
                 }`}
               >
                 <span>{tab.label}</span>
-                {isActive && (
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-300"></span>
-                )}
               </button>
             );
           })}

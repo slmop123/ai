@@ -13,6 +13,8 @@ import { Slide3PromptRise } from './components/slides/Slide3PromptRise';
 import { Slide4HallucinationChile } from './components/slides/Slide4HallucinationChile';
 import { Slide5NoFatwaInAI } from './components/slides/Slide5NoFatwaInAI';
 import { Slide5Roadmap8Weeks } from './components/slides/Slide5Roadmap8Weeks';
+import { Slide7Session2Tutor } from './components/slides/Slide7Session2Tutor';
+import { Slide8MetaPromptCaseStudy } from './components/slides/Slide8MetaPromptCaseStudy';
 import { PRESENTER_NOTES, INITIAL_STUDENT_ANSWERS } from './data/presentationData';
 import { StudentAnswer } from './types/presentation';
 import {
@@ -29,7 +31,7 @@ import {
 
 export default function App() {
   const [currentSlide, setCurrentSlide] = useState<number>(1);
-  const totalSlides = 6;
+  const totalSlides = 8;
 
   const [isNotesOpen, setIsNotesOpen] = useState<boolean>(false);
   const [isFeedbackOpen, setIsFeedbackOpen] = useState<boolean>(false);
@@ -166,6 +168,19 @@ export default function App() {
         {currentSlide === 6 && (
           <Slide5Roadmap8Weeks
             onRestartPresentation={() => handleSelectSlide(1)}
+            onNextSlide={handleNextSlide}
+          />
+        )}
+        {currentSlide === 7 && (
+          <Slide7Session2Tutor
+            onRestartPresentation={() => handleSelectSlide(1)}
+            onNextSlide={handleNextSlide}
+          />
+        )}
+        {currentSlide === 8 && (
+          <Slide8MetaPromptCaseStudy
+            onRestartPresentation={() => handleSelectSlide(1)}
+            onPrevSlide={handlePrevSlide}
           />
         )}
       </main>
@@ -185,7 +200,7 @@ export default function App() {
 
         {/* Slide Counter & Indicators */}
         <div className="flex items-center gap-2">
-          {[1, 2, 3, 4, 5, 6].map(num => (
+          {[1, 2, 3, 4, 5, 6, 7, 8].map(num => (
             <button
               key={num}
               onClick={() => handleSelectSlide(num)}

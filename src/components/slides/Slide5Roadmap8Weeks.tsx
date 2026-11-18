@@ -19,9 +19,10 @@ import { IMAGES } from '../../constants/images';
 
 interface Slide5Props {
   onRestartPresentation: () => void;
+  onNextSlide?: () => void;
 }
 
-export const Slide5Roadmap8Weeks: React.FC<Slide5Props> = ({ onRestartPresentation }) => {
+export const Slide5Roadmap8Weeks: React.FC<Slide5Props> = ({ onRestartPresentation, onNextSlide }) => {
   const [selectedWeek, setSelectedWeek] = useState<WeekPlan | null>(ROADMAP_WEEKS[0]);
   const [enrolled, setEnrolled] = useState(false);
 
@@ -243,13 +244,24 @@ export const Slide5Roadmap8Weeks: React.FC<Slide5Props> = ({ onRestartPresentati
           </p>
         </div>
 
-        <button
-          onClick={onRestartPresentation}
-          className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold transition-all flex items-center gap-2 shrink-0"
-        >
-          <ArrowRight className="w-4 h-4" />
-          <span>العودة لبداية العرض</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          {onNextSlide && (
+            <button
+              onClick={onNextSlide}
+              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-white text-xs font-bold transition-all flex items-center gap-2 shadow-lg shadow-blue-600/25 cursor-pointer"
+            >
+              <span>الحصة الثانية: المعلم الخصوصي</span>
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+          )}
+          <button
+            onClick={onRestartPresentation}
+            className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-bold transition-all flex items-center gap-2 cursor-pointer"
+          >
+            <ArrowRight className="w-4 h-4" />
+            <span>العودة لبداية العرض</span>
+          </button>
+        </div>
       </div>
     </div>
   );

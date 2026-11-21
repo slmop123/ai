@@ -23,6 +23,7 @@ import { IMAGES } from '../../constants/images';
 interface Slide8Props {
   onRestartPresentation: () => void;
   onPrevSlide: () => void;
+  onNextSlide?: () => void;
 }
 
 interface LuxuryCar {
@@ -59,7 +60,8 @@ const LUXURY_CARS: LuxuryCar[] = [
 
 export const Slide8MetaPromptCaseStudy: React.FC<Slide8Props> = ({
   onRestartPresentation,
-  onPrevSlide
+  onPrevSlide,
+  onNextSlide
 }) => {
   // Interactive Progression Stages:
   // 1: Example 1 - Human Prompt (4 pillars) + Button to build Site #1
@@ -750,14 +752,27 @@ export const Slide8MetaPromptCaseStudy: React.FC<Slide8Props> = ({
                     <span>العودة لقالب المعلم الخصوصي</span>
                   </button>
 
-                  <button
-                    type="button"
-                    onClick={onRestartPresentation}
-                    className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <RotateCcw className="w-3.5 h-3.5" />
-                    <span>العودة لبداية العرض</span>
-                  </button>
+                  <div className="flex items-center gap-2.5">
+                    {onNextSlide && (
+                      <button
+                        type="button"
+                        onClick={onNextSlide}
+                        className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-blue-600/25 cursor-pointer"
+                      >
+                        <span>الأسبوع ٣: فرقة الـ AI</span>
+                        <ArrowLeft className="w-4 h-4" />
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={onRestartPresentation}
+                      className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      <span>العودة لبداية العرض</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             )}

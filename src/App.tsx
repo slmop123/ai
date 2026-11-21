@@ -15,6 +15,8 @@ import { Slide5NoFatwaInAI } from './components/slides/Slide5NoFatwaInAI';
 import { Slide5Roadmap8Weeks } from './components/slides/Slide5Roadmap8Weeks';
 import { Slide7Session2Tutor } from './components/slides/Slide7Session2Tutor';
 import { Slide8MetaPromptCaseStudy } from './components/slides/Slide8MetaPromptCaseStudy';
+import { Slide9Week3AISquad } from './components/slides/Slide9Week3AISquad';
+import { Slide10Week3KitchenAnalogy } from './components/slides/Slide10Week3KitchenAnalogy';
 import { PRESENTER_NOTES, INITIAL_STUDENT_ANSWERS } from './data/presentationData';
 import { StudentAnswer } from './types/presentation';
 import {
@@ -31,7 +33,7 @@ import {
 
 export default function App() {
   const [currentSlide, setCurrentSlide] = useState<number>(1);
-  const totalSlides = 8;
+  const totalSlides = 10;
 
   const [isNotesOpen, setIsNotesOpen] = useState<boolean>(false);
   const [isFeedbackOpen, setIsFeedbackOpen] = useState<boolean>(false);
@@ -181,6 +183,20 @@ export default function App() {
           <Slide8MetaPromptCaseStudy
             onRestartPresentation={() => handleSelectSlide(1)}
             onPrevSlide={handlePrevSlide}
+            onNextSlide={handleNextSlide}
+          />
+        )}
+        {currentSlide === 9 && (
+          <Slide9Week3AISquad
+            onRestartPresentation={() => handleSelectSlide(1)}
+            onPrevSlide={handlePrevSlide}
+            onNextSlide={handleNextSlide}
+          />
+        )}
+        {currentSlide === 10 && (
+          <Slide10Week3KitchenAnalogy
+            onRestartPresentation={() => handleSelectSlide(1)}
+            onPrevSlide={handlePrevSlide}
           />
         )}
       </main>
@@ -200,7 +216,7 @@ export default function App() {
 
         {/* Slide Counter & Indicators */}
         <div className="flex items-center gap-2">
-          {[1, 2, 3, 4, 5, 6, 7, 8].map(num => (
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(num => (
             <button
               key={num}
               onClick={() => handleSelectSlide(num)}

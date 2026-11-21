@@ -32,7 +32,9 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
     { id: 5, label: '5. الفتوى والعقيدة' },
     { id: 6, label: '6. خريطة 8 أسابيع' },
     { id: 7, label: '7. المعلم الخصوصي' },
-    { id: 8, label: '8. برومبت يصنع برومبت' }
+    { id: 8, label: '8. برومبت يصنع برومبت' },
+    { id: 9, label: '9. الأسبوع ٣: فرقة الـ AI' },
+    { id: 10, label: '10. الأسبوع ٣: مثال المطبخ' }
   ];
 
   return (
@@ -56,14 +58,17 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
         <nav className="hidden lg:flex items-center gap-1 p-1 bg-white/[0.03] border border-white/10 rounded-xl overflow-x-auto max-w-full">
           {slideTabs.map((tab) => {
             const isActive = currentSlide === tab.id;
-            const isSession2 = tab.id >= 7;
+            const isSession2 = tab.id === 7 || tab.id === 8;
+            const isWeek3 = tab.id >= 9;
             return (
               <button
                 key={tab.id}
                 onClick={() => onSelectSlide(tab.id)}
-                className={`px-2 py-1.5 text-[11px] xl:text-xs font-medium rounded-lg transition-all duration-200 whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer ${
+                className={`px-2 py-1.5 text-[11px] font-medium rounded-lg transition-all duration-200 whitespace-nowrap shrink-0 flex items-center gap-1.5 cursor-pointer ${
                   isActive
                     ? 'bg-gradient-to-r from-violet-600/80 to-blue-600/80 text-white shadow-md shadow-violet-500/25 border border-violet-400/30'
+                    : isWeek3
+                    ? 'text-violet-300 hover:text-white bg-violet-500/15 hover:bg-violet-500/25 border border-violet-400/25'
                     : isSession2
                     ? 'text-blue-300 hover:text-white bg-blue-500/10 hover:bg-blue-500/20 border border-blue-400/20'
                     : 'text-slate-400 hover:text-white hover:bg-white/5'

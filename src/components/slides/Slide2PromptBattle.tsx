@@ -261,7 +261,7 @@ export const Slide2PromptBattle: React.FC<Slide2Props> = ({ onNextSlide }) => {
                         className="w-full h-full object-cover"
                         referrerPolicy="no-referrer"
                       />
-                      <span className="absolute bottom-1 right-1 text-[9px] bg-black/70 text-yellow-300 px-1.5 py-0.5 rounded font-mono">
+                      <span data-keep-dark="true" className="absolute bottom-1 right-1 text-[9px] bg-black/70 text-yellow-300 px-1.5 py-0.5 rounded font-mono">
                         وجبة طعام دليفري
                       </span>
                     </div>
@@ -470,7 +470,7 @@ export const Slide2PromptBattle: React.FC<Slide2Props> = ({ onNextSlide }) => {
                         className="w-full h-full object-cover group-hover/car:scale-105 transition-transform duration-500"
                         referrerPolicy="no-referrer"
                       />
-                      <span className="absolute top-2 right-2 text-[10px] px-2 py-0.5 rounded-full bg-cyan-950/80 backdrop-blur-md text-cyan-300 border border-cyan-500/40 font-mono">
+                      <span data-keep-dark="true" className="absolute top-2 right-2 text-[10px] px-2 py-0.5 rounded-full bg-cyan-950/80 backdrop-blur-md text-cyan-300 border border-cyan-500/40 font-mono">
                         كهربائية 100%
                       </span>
                     </div>
@@ -507,7 +507,7 @@ export const Slide2PromptBattle: React.FC<Slide2Props> = ({ onNextSlide }) => {
                         className="w-full h-full object-cover group-hover/car:scale-105 transition-transform duration-500"
                         referrerPolicy="no-referrer"
                       />
-                      <span className="absolute top-2 right-2 text-[10px] px-2 py-0.5 rounded-full bg-violet-950/80 backdrop-blur-md text-violet-300 border border-violet-500/40 font-mono">
+                      <span data-keep-dark="true" className="absolute top-2 right-2 text-[10px] px-2 py-0.5 rounded-full bg-violet-950/80 backdrop-blur-md text-violet-300 border border-violet-500/40 font-mono">
                         دفع رباعي 4x4
                       </span>
                     </div>
@@ -544,7 +544,7 @@ export const Slide2PromptBattle: React.FC<Slide2Props> = ({ onNextSlide }) => {
                         className="w-full h-full object-cover group-hover/car:scale-105 transition-transform duration-500"
                         referrerPolicy="no-referrer"
                       />
-                      <span className="absolute top-2 right-2 text-[10px] px-2 py-0.5 rounded-full bg-emerald-950/80 backdrop-blur-md text-emerald-300 border border-emerald-500/40 font-mono">
+                      <span data-keep-dark="true" className="absolute top-2 right-2 text-[10px] px-2 py-0.5 rounded-full bg-emerald-950/80 backdrop-blur-md text-emerald-300 border border-emerald-500/40 font-mono">
                         هايبرد E-Hybrid
                       </span>
                     </div>

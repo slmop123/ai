@@ -117,7 +117,7 @@ export const Slide1IntroKeyboard: React.FC<Slide1Props> = ({ onOpenFeedback, onN
                 referrerPolicy="no-referrer"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#070b1e] via-transparent to-transparent opacity-80" />
-              <div className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/60 backdrop-blur-md text-[10px] text-cyan-300 border border-cyan-500/30 font-mono">
+              <div data-keep-dark="true" className="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/60 backdrop-blur-md text-[10px] text-cyan-300 border border-cyan-500/30 font-mono">
                 Next-Token Prediction
               </div>
             </div>
@@ -250,7 +250,7 @@ export const Slide1IntroKeyboard: React.FC<Slide1Props> = ({ onOpenFeedback, onN
           </div>
 
           {/* Smartphone Frame */}
-          <div className="max-w-md mx-auto rounded-[2.5rem] p-4 bg-gradient-to-b from-[#111738] to-[#080b1e] border-2 border-violet-500/40 shadow-2xl shadow-violet-950/80 relative">
+          <div data-keep-dark="true" className="max-w-md mx-auto rounded-[2.5rem] p-4 bg-gradient-to-b from-[#111738] to-[#080b1e] border-2 border-violet-500/40 shadow-2xl shadow-violet-950/80 relative">
             {/* Phone Speaker Notch */}
             <div className="w-32 h-4 bg-black/60 rounded-full mx-auto mb-3 flex items-center justify-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-slate-800" />

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, BookOpen, MessageSquare, Maximize2, Minimize2 } from 'lucide-react';
+import { Sparkles, BookOpen, MessageSquare, Maximize2, Minimize2, Sun, Moon } from 'lucide-react';
 
 interface HeaderNavProps {
   currentSlide: number;
@@ -11,6 +11,8 @@ interface HeaderNavProps {
   studentAnswerCount: number;
   isFullscreen: boolean;
   onToggleFullscreen: () => void;
+  theme: 'dark' | 'light';
+  onToggleTheme: () => void;
 }
 
 export const HeaderNav: React.FC<HeaderNavProps> = ({
@@ -22,7 +24,9 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
   onToggleFeedback,
   studentAnswerCount,
   isFullscreen,
-  onToggleFullscreen
+  onToggleFullscreen,
+  theme,
+  onToggleTheme
 }) => {
   const slideTabs = [
     { id: 1, label: '1. حقيقة الـ AI' },
@@ -107,6 +111,27 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
           >
             <BookOpen className="w-3.5 h-3.5 text-amber-400" />
             <span className="hidden md:inline">ملاحظات شاهين</span>
+          </button>
+
+          {/* Theme toggle (Dark / Light) */}
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            title={theme === 'dark' ? 'تغيير الثيم إلى الأبيض' : 'تغيير الثيم إلى الأسود'}
+            aria-label={theme === 'dark' ? 'تغيير الثيم إلى الأبيض' : 'تغيير الثيم إلى الأسود'}
+            className="px-2.5 py-1.5 rounded-lg border border-white/10 bg-white/5 hover:bg-white/10 text-xs font-medium text-slate-200 hover:text-white transition-all flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+          >
+            {theme === 'dark' ? (
+              <>
+                <Sun className="w-3.5 h-3.5 text-amber-300" />
+                <span className="hidden sm:inline">ثيم أبيض</span>
+              </>
+            ) : (
+              <>
+                <Moon className="w-3.5 h-3.5 text-violet-600" />
+                <span className="hidden sm:inline">ثيم أسود</span>
+              </>
+            )}
           </button>
 
           {/* Fullscreen toggle */}

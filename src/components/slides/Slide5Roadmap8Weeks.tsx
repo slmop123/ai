@@ -56,7 +56,7 @@ export const Slide5Roadmap8Weeks: React.FC<Slide5Props> = ({ onRestartPresentati
           className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
           referrerPolicy="no-referrer"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#060814]/90 via-[#060814]/60 to-[#060814]/90 flex items-center justify-between px-6 sm:px-12">
+        <div data-keep-dark="true" className="absolute inset-0 bg-gradient-to-r from-[#060814]/90 via-[#060814]/60 to-[#060814]/90 flex items-center justify-between px-6 sm:px-12">
           <div className="space-y-1">
             <span className="text-xs text-cyan-400 font-mono">CYBER ACADEMY 2026</span>
             <h3 className="text-lg sm:text-2xl font-bold text-white font-cairo">

@@ -38,6 +38,26 @@ export default function App() {
   const [isNotesOpen, setIsNotesOpen] = useState<boolean>(false);
   const [isFeedbackOpen, setIsFeedbackOpen] = useState<boolean>(false);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    try {
+      return localStorage.getItem('shaheen_theme') === 'light' ? 'light' : 'dark';
+    } catch {
+      return 'dark';
+    }
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('shaheen_theme', theme);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   // Student answers state
   const [answers, setAnswers] = useState<StudentAnswer[]>(INITIAL_STUDENT_ANSWERS);
@@ -117,13 +137,19 @@ export default function App() {
   const currentNote = PRESENTER_NOTES.find(n => n.slideId === currentSlide) || PRESENTER_NOTES[0];
 
   return (
-    <div className="min-h-screen bg-[#050714] text-slate-100 flex flex-col justify-between relative selection:bg-cyan-500/30 selection:text-cyan-200">
+    <div className="min-h-screen bg-[#050714] text-slate-100 flex flex-col justify-between relative selection:bg-cyan-500/30 selection:text-cyan-200 transition-colors duration-300">
       {/* Background ambient light orbs */}
       <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
         <div className="absolute -top-40 -right-40 w-[600px] h-[600px] bg-violet-600/10 rounded-full blur-[130px]" />
         <div className="absolute top-1/3 -left-40 w-[500px] h-[500px] bg-cyan-600/10 rounded-full blur-[120px]" />
         <div className="absolute -bottom-40 right-1/4 w-[600px] h-[600px] bg-blue-600/10 rounded-full blur-[140px]" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:4rem_4rem]" />
+        <div
+          className={`absolute inset-0 bg-[size:4rem_4rem] ${
+            theme === 'light'
+              ? 'bg-[linear-gradient(to_right,#0f172a08_1px,transparent_1px),linear-gradient(to_bottom,#0f172a08_1px,transparent_1px)]'
+              : 'bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)]'
+          }`}
+        />
       </div>
 
       {/* Main Top Header Navigation */}
@@ -137,6 +163,8 @@ export default function App() {
         studentAnswerCount={answers.length}
         isFullscreen={isFullscreen}
         onToggleFullscreen={toggleFullscreen}
+        theme={theme}
+        onToggleTheme={toggleTheme}
       />
 
       {/* Slide Content Viewport */}

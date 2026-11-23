@@ -300,20 +300,21 @@ export const Slide9Week3AISquad: React.FC<Slide9Props> = ({
             </div>
 
             {/* Active Tool Spotlight Footer inside Diagram */}
-            <div className="p-4 rounded-xl bg-white/5 border border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="space-y-1">
-                <div className="text-xs font-bold text-blue-300 flex items-center gap-1.5">
-                  <span>{selectedTool.name}</span>
-                  <span aria-hidden="true" className="text-slate-500">·</span>
-                  <span className="text-violet-300">{selectedTool.role}</span>
-                </div>
-                <p className="text-xs text-slate-200 font-tajawal">
-                  {selectedTool.exampleUse}
-                </p>
+            <div className="p-4 sm:p-5 rounded-xl bg-slate-900/75 border border-white/10 space-y-3">
+              <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-bold">
+                <span className={selectedTool.accentColor}>{selectedTool.name}</span>
+                <span aria-hidden="true" className="text-slate-500">·</span>
+                <span className="text-slate-200 font-tajawal font-semibold">{selectedTool.role}</span>
               </div>
-              <span className="text-[11px] font-mono text-cyan-300 shrink-0">
-                نقطة التميز: {selectedTool.strength}
-              </span>
+
+              <p className="text-xs sm:text-sm text-slate-300 font-tajawal leading-relaxed">
+                {selectedTool.exampleUse}
+              </p>
+
+              <div className="pt-2.5 border-t border-white/10 flex flex-wrap items-baseline gap-1.5 text-xs font-tajawal">
+                <span className="font-bold text-cyan-300 shrink-0">نقطة التميز:</span>
+                <span className="text-slate-200 leading-relaxed">{selectedTool.strength}</span>
+              </div>
             </div>
           </div>
         </div>

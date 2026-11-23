@@ -209,6 +209,7 @@ export const Slide4HallucinationChile: React.FC<Slide4Props> = ({ onNextSlide })
                 <div className="relative">
                   {/* Real Photo Viewer */}
                   <div
+                    data-keep-dark="true"
                     onClick={() => setIsPhotoZoomed(true)}
                     className="cursor-zoom-in relative overflow-hidden bg-black flex items-center justify-center min-h-[360px] max-h-[460px]"
                   >
@@ -250,7 +251,7 @@ export const Slide4HallucinationChile: React.FC<Slide4Props> = ({ onNextSlide })
                     referrerPolicy="no-referrer"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#060814] via-black/30 to-transparent" />
-                  <div className="absolute bottom-3 right-3 left-3 flex items-center justify-between text-xs text-slate-300 bg-black/60 backdrop-blur-md p-2 rounded-xl border border-white/10">
+                  <div data-keep-dark="true" className="absolute bottom-3 right-3 left-3 flex items-center justify-between text-xs text-slate-300 bg-black/60 backdrop-blur-md p-2 rounded-xl border border-white/10">
                     <span className="flex items-center gap-1.5 text-rose-300">
                       <Plane className="w-3.5 h-3.5" />
                       <span>مطار تشيلي الدولي</span>

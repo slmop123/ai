@@ -17,6 +17,7 @@ import { Slide7Session2Tutor } from './components/slides/Slide7Session2Tutor';
 import { Slide8MetaPromptCaseStudy } from './components/slides/Slide8MetaPromptCaseStudy';
 import { Slide9Week3AISquad } from './components/slides/Slide9Week3AISquad';
 import { Slide10Week3KitchenAnalogy } from './components/slides/Slide10Week3KitchenAnalogy';
+import { Slide11Session4Multimodality } from './components/slides/Slide11Session4Multimodality';
 import { PRESENTER_NOTES, INITIAL_STUDENT_ANSWERS } from './data/presentationData';
 import { StudentAnswer } from './types/presentation';
 import {
@@ -33,7 +34,7 @@ import {
 
 export default function App() {
   const [currentSlide, setCurrentSlide] = useState<number>(1);
-  const totalSlides = 10;
+  const totalSlides = 11;
 
   const [isNotesOpen, setIsNotesOpen] = useState<boolean>(false);
   const [isFeedbackOpen, setIsFeedbackOpen] = useState<boolean>(false);
@@ -225,6 +226,13 @@ export default function App() {
           <Slide10Week3KitchenAnalogy
             onRestartPresentation={() => handleSelectSlide(1)}
             onPrevSlide={handlePrevSlide}
+            onNextSlide={handleNextSlide}
+          />
+        )}
+        {currentSlide === 11 && (
+          <Slide11Session4Multimodality
+            onRestartPresentation={() => handleSelectSlide(1)}
+            onPrevSlide={handlePrevSlide}
           />
         )}
       </main>
@@ -244,7 +252,7 @@ export default function App() {
 
         {/* Slide Counter & Indicators */}
         <div className="flex items-center gap-2">
-          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(num => (
+          {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(num => (
             <button
               key={num}
               onClick={() => handleSelectSlide(num)}

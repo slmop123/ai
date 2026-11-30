@@ -18,6 +18,7 @@ import {
 interface Slide10Props {
   onRestartPresentation: () => void;
   onPrevSlide: () => void;
+  onNextSlide?: () => void;
 }
 
 /* Strictly Faceless Minimalist Silhouettes (No eyes, no nose, no mouth) */
@@ -79,7 +80,8 @@ const FacelessLeaderAvatar: React.FC<{ className?: string }> = ({ className = 'w
 
 export const Slide10Week3KitchenAnalogy: React.FC<Slide10Props> = ({
   onRestartPresentation,
-  onPrevSlide
+  onPrevSlide,
+  onNextSlide
 }) => {
   // Interactive step navigation:
   // 1: Kitchen & Chef Analogy
@@ -548,14 +550,27 @@ export const Slide10Week3KitchenAnalogy: React.FC<Slide10Props> = ({
               <span>السابق: الربط بالتنفيذ</span>
             </button>
 
-            <button
-              type="button"
-              onClick={onRestartPresentation}
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#3b82f6] to-[#8b5cf6] hover:opacity-95 text-white text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-blue-600/25 cursor-pointer"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>العودة لبداية العرض</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={onRestartPresentation}
+                className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white flex items-center gap-1.5 cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>العودة لبداية العرض</span>
+              </button>
+
+              {onNextSlide && (
+                <button
+                  type="button"
+                  onClick={onNextSlide}
+                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#3b82f6] to-[#8b5cf6] hover:opacity-95 text-white text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-blue-600/25 cursor-pointer"
+                >
+                  <span>التالي: الحصة الرابعة (الوسائط المتعددة)</span>
+                  <ArrowLeft className="w-4 h-4" />
+                </button>
+              )}
+            </div>
           </div>
         </section>
       )}

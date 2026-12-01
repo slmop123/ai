@@ -39,7 +39,9 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
     { id: 8, label: '8. برومبت يصنع برومبت' },
     { id: 9, label: '9. الأسبوع ٣: فرقة الـ AI' },
     { id: 10, label: '10. الأسبوع ٣: مثال المطبخ' },
-    { id: 11, label: '11. الحصة ٤: الوسائط والصور' }
+    { id: 11, label: '11. الحصة ٤: الوسائط والصور' },
+    { id: 12, label: '12. الصور والفيديوهات' },
+    { id: 13, label: '13. تنويه الصور' }
   ];
 
   return (
@@ -65,7 +67,7 @@ export const HeaderNav: React.FC<HeaderNavProps> = ({
             const isActive = currentSlide === tab.id;
             const isSession2 = tab.id === 7 || tab.id === 8;
             const isWeek3 = tab.id === 9 || tab.id === 10;
-            const isSession4 = tab.id === 11;
+            const isSession4 = tab.id >= 11;
             return (
               <button
                 key={tab.id}

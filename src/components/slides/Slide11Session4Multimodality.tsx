@@ -29,6 +29,7 @@ import {
 interface Slide11Props {
   onRestartPresentation: () => void;
   onPrevSlide: () => void;
+  onNextSlide?: () => void;
 }
 
 interface LabScenario {
@@ -230,7 +231,8 @@ const FacelessStudentStructured: React.FC<{ className?: string }> = ({ className
 
 export const Slide11Session4Multimodality: React.FC<Slide11Props> = ({
   onRestartPresentation,
-  onPrevSlide
+  onPrevSlide,
+  onNextSlide
 }) => {
   // Top-level step switcher across the 3 main sections of Session 4
   const [activeSection, setActiveSection] = useState<1 | 2 | 3>(1);
@@ -1191,14 +1193,27 @@ export const Slide11Session4Multimodality: React.FC<Slide11Props> = ({
               <span>السابق: مختبر الصور التفاعلي</span>
             </button>
 
-            <button
-              type="button"
-              onClick={onRestartPresentation}
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#3b82f6] to-[#8b5cf6] hover:opacity-95 text-white text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-blue-600/25 cursor-pointer"
-            >
-              <RotateCcw className="w-3.5 h-3.5" />
-              <span>العودة لبداية العرض</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <button
+                type="button"
+                onClick={onRestartPresentation}
+                className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white flex items-center gap-1.5 cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                <span>العودة لبداية العرض</span>
+              </button>
+
+              {onNextSlide && (
+                <button
+                  type="button"
+                  onClick={onNextSlide}
+                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#3b82f6] to-[#8b5cf6] hover:opacity-95 text-white text-xs font-bold flex items-center gap-1.5 shadow-lg shadow-blue-600/25 cursor-pointer"
+                >
+                  <span>التالي: ChatGPT للصور و Claude للفيديوهات</span>
+                  <ArrowLeft className="w-4 h-4" />
+                </button>
+              )}
+            </div>
           </div>
         </section>
       )}
